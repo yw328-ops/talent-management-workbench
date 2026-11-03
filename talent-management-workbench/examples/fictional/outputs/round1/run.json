@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "enterprise_id": "SIM",
+  "mode": "fictional",
+  "status": "pending_evidence",
+  "sources": [
+    {
+      "id": "SIM-S1",
+      "title": "业务负责人说明",
+      "locator": "../input.md#来源 SIM-S1",
+      "kind": "fictional"
+    },
+    {
+      "id": "SIM-S2",
+      "title": "任务交付记录",
+      "locator": "../input.md#来源 SIM-S2",
+      "kind": "fictional"
+    },
+    {
+      "id": "SIM-S3",
+      "title": "主管访谈摘要",
+      "locator": "../input.md#来源 SIM-S3",
+      "kind": "fictional"
+    },
+    {
+      "id": "SIM-S4",
+      "title": "本人意愿",
+      "locator": "../input.md#来源 SIM-S4",
+      "kind": "fictional"
+    }
+  ],
+  "standards": [
+    {
+      "id": "SIM-ST1",
+      "version": 1,
+      "role": "SIM-R1 项目负责人",
+      "strategy": "未来两个季度缩短项目周期，避免返工和风险遗漏",
+      "capability": "独立风险识别、取舍解释、权限内跨团队升级、质量交付",
+      "behavior": "在主管提示前记录风险及影响；比较方案；按权限及时升级；按质量标准交付",
+      "experience": "相似复杂度本地项目的独立判断与跨团队升级闭环，具体难度待业务负责人界定",
+      "source_ids": [
+        "SIM-S1"
+      ],
+      "state": "human_confirmed",
+      "confirmation_role": "模拟业务负责人",
+      "confirmation_scope": "输入明确确认的四项要求；细化验收和复杂度仍为草稿"
+    }
+  ],
+  "people": [
+    {
+      "id": "SIM-P01",
+      "current_role": "项目专员",
+      "target_standard_id": "SIM-ST1",
+      "willingness": "本地增加责任；不同意异地轮岗"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "SIM-E1",
+      "person_id": "SIM-P01",
+      "source_id": "SIM-S2",
+      "locator": "input.md#SIM-S2",
+      "kind": "fact",
+      "level": "一级",
+      "observation": "最近两次在主管全程支持下按时交付；不区分本人决策与代做。",
+      "standard_ids": [
+        "SIM-ST1"
+      ],
+      "period": "首轮：最近两次交付/当前说明"
+    },
+    {
+      "id": "SIM-E2",
+      "person_id": "SIM-P01",
+      "source_id": "SIM-S3",
+      "locator": "input.md#SIM-S3",
+      "kind": "fact",
+      "level": "三级",
+      "observation": "主管认为反应快、交付好、可Ready Now；缺持续绩效、独立行为和相似复杂度资料。",
+      "standard_ids": [
+        "SIM-ST1"
+      ],
+      "period": "首轮：最近两次交付/当前说明"
+    },
+    {
+      "id": "SIM-E3",
+      "person_id": "SIM-P01",
+      "source_id": "SIM-S4",
+      "locator": "input.md#SIM-S4",
+      "kind": "fact",
+      "level": "二级",
+      "observation": "愿意本地承担更多责任并学习风险判断，暂不同意异地轮岗。",
+      "standard_ids": [
+        "SIM-ST1"
+      ],
+      "period": "首轮：最近两次交付/当前说明"
+    },
+    {
+      "id": "SIM-E4",
+      "person_id": "SIM-P01",
+      "source_id": "SIM-S2",
+      "locator": "input.md#SIM-S2",
+      "kind": "missing",
+      "level": "待核实",
+      "observation": "独立风险识别、近三年绩效及本人贡献记录未提供。",
+      "standard_ids": [
+        "SIM-ST1"
+      ],
+      "period": "首轮：最近两次交付/当前说明"
+    }
+  ],
+  "judgments": [
+    {
+      "id": "SIM-J1",
+      "person_id": "SIM-P01",
+      "standard_id": "SIM-ST1",
+      "standard_version": 1,
+      "evidence_ids": [
+        "SIM-E1",
+        "SIM-E2",
+        "SIM-E3",
+        "SIM-E4"
+      ],
+      "readiness": "待验证，时间未知",
+      "confidence": "中",
+      "reason": "有支持交付与本人意愿可确认，独立胜任缺证；中置信针对保留任用判断，不针对能力高低。",
+      "counterevidence": "主管主张Ready Now，但只有印象且支持可能代做；按时不等于质量及风险达标。",
+      "missing": "独立初稿、支持日志、相似复杂度、稳定绩效和质量结果",
+      "human_confirmed": false,
+      "confirmation_role": null,
+      "checks": {
+        "performance_stable": false,
+        "capability_fit": false,
+        "similar_complexity": false,
+        "willingness": true,
+        "risk_controlled": false
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "SIM-IDP1",
+      "version": 1,
+      "previous_id": null,
+      "person_id": "SIM-P01",
+      "standard_id": "SIM-ST1",
+      "evidence_ids": [
+        "SIM-E1",
+        "SIM-E2",
+        "SIM-E3",
+        "SIM-E4"
+      ],
+      "goal": "通过一项本地项目，在质量底线内验证独立风险判断、取舍及升级能力；不承诺周期改善率。",
+      "gap": "独立能力/经历是否不足尚无法区分，主管代做程度及质量结果缺记录。",
+      "task": "T1：选择难度由负责人确认的本地项目；本人先独立整理风险、比较两种方案并发起跨团队升级；主管在初稿留存后点评，重大风险立即接管并留痕。",
+      "deliverable": "带时间戳本人初稿、风险清单和取舍说明、升级请求/回复、支持修改日志、质量验收与复盘。",
+      "criteria": "D3检查独立初稿及支持记录，D10观察升级与取舍，D30核验交付质量；须能解释风险影响和方案依据，符合获批权限，关键风险无遗漏经观察者核验；业务结果和个人行为分别评价。",
+      "support": "主管作安全把关与反馈；指定一名跨团队观察者；HR/TD保管版本与访谈；开始前确认人员和可用工时。",
+      "authority": "业务负责人启动前书面明确可获得输入、访谈对象、升级接收人、可决定事项和需批准事项；未确认则不启动考核。",
+      "owner": "本人执行；主管负责安全与任务；业务负责人授权；HR/TD协调，具体人选待确认。",
+      "due": "授权及任务选定日为D0；D3/D10观察，D30复盘；90/180天仅为条件性再校准。",
+      "next_action": "先确认任务、难度、输入与权限及本人同意；通过则在第二个相近场景验证可重复性，未通过先诊断输入/支持/能力，不自动任用。",
+      "state": "draft"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "SIM-REV0",
+      "plan_id": "SIM-IDP1",
+      "next_plan_id": null,
+      "evidence_ids": [],
+      "diagnosis": "尚无任务反馈，无法归因或判断进步。",
+      "decision": "pending",
+      "reason": "仅设计采证任务，未执行或获批。",
+      "status": "pending_evidence"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "关键岗位继任覆盖率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "Ready Now覆盖率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "1—2年继任深度",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "暂无继任者岗位数",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "高潜人才池健康度",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "内部流动率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "关键岗位内部填补率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "关键人才保留率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "过度沉淀比例",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "跨业务经历覆盖率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "IDP制定率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "IDP推进率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "挑战任务完成率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "导师辅导完成率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "复盘完成率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "岗位准备度提升率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "校准会完成率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "数据完整度",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "评分冲突处理率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "待验证问题关闭率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "识别准确度",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    },
+    {
+      "name": "盘点后动作落地率",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "period": "首轮模拟",
+      "source_ids": [
+        "SIM-S1",
+        "SIM-S2",
+        "SIM-S3",
+        "SIM-S4"
+      ],
+      "limitation": "无完整口径数据及人工确认，不以单一候选或产物存在代替企业指标。"
+    }
+  ],
+  "artifacts": [
+    "01_config.md",
+    "02_standards.md",
+    "03_cards.md",
+    "04_calibration.md",
+    "05_succession.md",
+    "06_idp.md",
+    "07_reviews.md",
+    "08_changes.md",
+    "09_dashboard.md",
+    "10_index.md"
+  ]
+}

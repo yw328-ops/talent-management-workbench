@@ -1,0 +1,4 @@
+interface:
+  display_name: "人才管理工作台"
+  short_description: "从战略与人才证据到业务任务、复盘调整和完整运行包的专业工作台"
+  default_prompt: "使用 $talent-management-workbench 处理本次授权材料，跑完人才管理工作流并导出可追溯的结果。"
