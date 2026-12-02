@@ -4,7 +4,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
-from validate_run import ARTIFACTS, validate
+from validate_run import validate
 
 
 def export(directory, target):
@@ -13,7 +13,7 @@ def export(directory, target):
     errors = validate(data, base)
     if errors:
         raise ValueError('; '.join(errors))
-    files = ['run.json'] + ARTIFACTS
+    files = ['run.json'] + data['artifacts']
     for name in files:
         if (base / name).is_symlink() or (base / name).resolve().parent != base:
             raise ValueError('Unsafe export path')

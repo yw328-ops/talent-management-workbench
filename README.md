@@ -22,9 +22,15 @@
 
 也可分两轮使用[海外扩张模拟输入](talent-management-workbench/examples/overseas/input.md)和[模拟反馈](talent-management-workbench/examples/overseas/feedback.md)，检查短期岗位空缺、跨基地经历、流动意愿和原岗位交接。案例完全虚构。
 
+## 业务负责人先看两页
+
+工作台先告诉你：这次建议怎么安排、为什么、谁接下来做什么。每人有一段简短说明，同一个岗位的人选可以并排看。想查依据时，再打开人才卡和来源材料。只有一位候选人时，直接看他距离岗位要求还差哪一步。
+
+可直接看[两轮案例的第二轮人选说明](talent-management-workbench/examples/fictional/outputs/03b_portrait.md)和[同岗位页面](talent-management-workbench/examples/fictional/outputs/11_compare.md)，也可看[海外新厂的多人对比演示](talent-management-workbench/examples/overseas/decision-example.md)。
+
 ## 完整性与限制
 
-随包提供九份既有通用方法、七份既有空白模板；新增内容限已讨论的任务实验、回填、实质计划修订与运行检查。原资料未替换。方法结构完整不等于每次数据足够，也不保证模型总能正确执行。验证脚本检查结构和部分规则，不能代替业务复核；结果质量依赖输入、模型、文档工具和人工校准。
+随包提供九份既有通用方法、七份既有空白模板及两份业务阅读模板；新增内容限已讨论的任务实验、回填、实质计划修订与运行检查。原资料未替换。方法结构完整不等于每次数据足够，也不保证模型总能正确执行。验证脚本检查结构和部分规则，不能代替业务复核；结果质量依赖输入、模型、文档工具和人工校准。
 
 无执行反馈时，运行停在有据可用的方案及待补证阶段，不能宣称真实效果闭环。此Skill不是HR数据库或自动任用系统，也不自带本地模型。云模型可能处理输入内容，敏感材料须在使用前确认传输授权。
 

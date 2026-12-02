@@ -59,6 +59,13 @@
     "talent-management-workbench/scripts/validate_run.py",
     "tests/test_release_safety.py",
     "tests/test_run_validation.py",
-    "tests/test_business_decisions.py"
+    "tests/test_business_decisions.py",
+    "talent-management-workbench/assets/templates/08_portrait.md",
+    "talent-management-workbench/assets/templates/09_compare.md",
+    "talent-management-workbench/examples/overseas/decision-example.md",
+    "talent-management-workbench/examples/fictional/outputs/round1/03b_portrait.md",
+    "talent-management-workbench/examples/fictional/outputs/round1/11_compare.md",
+    "talent-management-workbench/examples/fictional/outputs/03b_portrait.md",
+    "talent-management-workbench/examples/fictional/outputs/11_compare.md"
   ]
 }

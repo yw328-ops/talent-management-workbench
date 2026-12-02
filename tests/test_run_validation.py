@@ -34,3 +34,22 @@ class RunValidation(unittest.TestCase):
  def test_minimum_valid_draft(self):
   self.assertEqual(m.validate(m.sample()),[])
 if __name__=="__main__":unittest.main()
+
+
+class BusinessPortrait(unittest.TestCase):
+    def test_portrait_cannot_drop_or_invent_reference(self):
+        from tempfile import TemporaryDirectory
+        from shutil import copytree
+        import json
+
+        source = P.parents[1] / "examples/fictional/outputs"
+        with TemporaryDirectory() as directory:
+            run = copytree(source, Path(directory) / "run")
+            ledger = json.loads((run / "run.json").read_text(encoding="utf-8"))
+            portrait = run / "03b_portrait.md"
+            original = portrait.read_text(encoding="utf-8")
+            self.assertEqual([], m.validate(ledger, run))
+            for citation in ("", "〔UNKNOWN〕"):
+                with self.subTest(citation=citation):
+                    portrait.write_text(original.replace("〔SIM-E1、SIM-E6〕", citation, 1), encoding="utf-8")
+                    self.assertTrue(any("portrait evidence" in error for error in m.validate(ledger, run)))
