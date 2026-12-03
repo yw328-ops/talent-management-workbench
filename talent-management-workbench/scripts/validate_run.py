@@ -1,9 +1,11 @@
 """Validate a run ledger; never makes employment decisions or sends data."""
 import json
+import re
 import sys
 from pathlib import Path
 
 ARTIFACTS = ['01_config.md', '02_standards.md', '03_cards.md', '04_calibration.md', '05_succession.md', '06_idp.md', '07_reviews.md', '08_changes.md', '09_dashboard.md', '10_index.md']
+BUSINESS_ARTIFACTS = ['03b_portrait.md', '11_compare.md']
 PLAN_FIELDS = ['goal', 'gap', 'task', 'deliverable', 'criteria', 'support', 'authority', 'owner', 'due', 'next_action']
 
 
@@ -14,7 +16,7 @@ def validate(d, directory=None):
             errors.append(msg)
     if not isinstance(d, dict):
         return ['run must be an object']
-    require(d.get('schema_version') in [1, 2], 'schema_version must be 1 or 2')
+    require(d.get('schema_version') in [1, 2, 3], 'schema_version must be 1, 2 or 3')
     require(bool(d.get('enterprise_id')), 'enterprise_id required')
     require(d.get('mode') in ['fictional', 'private'], 'invalid mode')
     require(d.get('status') in ['draft', 'pending_evidence', 'reviewed'], 'invalid status')
@@ -114,15 +116,40 @@ def validate(d, directory=None):
                 if r['decision'] == 'adjust':
                     require(bool(changed), 'adjust requires substantive plan change')
                 require(set(evidence).issubset(set(new.get('evidence_ids', []))), 'review evidence must reach revised plan')
-    if d.get('schema_version') == 2:
+    if d.get('schema_version') in (2, 3):
         from validate_business import validate_business
         errors.extend(validate_business(d, tables))
+    if d.get('schema_version') == 3 and not errors:
+        from assessment_reports import validate_reports
+        errors.extend(validate_reports(d, tables))
     if directory is not None:
         base = Path(directory).resolve()
-        require(set(d.get('artifacts', [])) == set(ARTIFACTS), 'artifact manifest incomplete or unexpected')
-        for name in ARTIFACTS:
+        manifest = d.get('artifacts', [])
+        expected = ARTIFACTS + BUSINESS_ARTIFACTS if d.get('schema_version') == 3 or any(
+            name in manifest or (base / name).exists() for name in BUSINESS_ARTIFACTS
+        ) else ARTIFACTS
+        require(len(manifest) == len(expected) and set(manifest) == set(expected),
+                'artifact manifest incomplete or unexpected')
+        for name in expected:
             p = base / name
             require(p.is_file() and len(p.read_text(encoding='utf-8').strip()) >= 80, 'artifact missing or empty: ' + name)
+        if expected != ARTIFACTS and (base / BUSINESS_ARTIFACTS[0]).is_file():
+            portrait = (base / BUSINESS_ARTIFACTS[0]).read_text(encoding='utf-8')
+            person = None
+            seen = set()
+            for line in portrait.splitlines():
+                heading = re.fullmatch(r'## (\S+)｜.+', line)
+                if heading:
+                    person = heading[1]
+                    require(person in tables['people'], 'portrait person unknown: ' + person)
+                    seen.add(person)
+                if line.startswith('- '):
+                    citation = re.search(r'〔([^〕]+)〕[。.]?$', line)
+                    ids = citation[1].split('、') if citation else []
+                    for eid in refs(ids, 'evidence', 'portrait evidence'):
+                        require(tables['evidence'].get(eid, {}).get('person_id') == person,
+                                'portrait evidence belongs to another person or is missing a person heading')
+            require(seen == set(tables['people']), 'portrait missing or unexpected person heading')
     return errors
 
 

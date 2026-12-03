@@ -23,6 +23,16 @@ class ReleaseSafety(unittest.TestCase):
             (root / 'allowed.md').write_text('C' + ':/' + 'Users/' + 'private/person.txt', encoding='utf-8')
             self.assertTrue(any('private path' in e for e in m.check(root, ['allowed.md'])))
 
+    def test_office_namespace_url_is_allowed_but_embedded_drive_is_not(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / 'template.json'
+            url = 'https' + '://example.invalid/layout'
+            path.write_text(url, encoding='utf-8')
+            self.assertEqual([], m.check(root, ['template.json']))
+            path.write_text(url + '?src=C' + ':/private/file', encoding='utf-8')
+            self.assertTrue(any('private path' in e for e in m.check(root, ['template.json'])))
+
     def test_external_private_reference_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

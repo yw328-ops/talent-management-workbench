@@ -1,0 +1,736 @@
+{
+  "schema_version": 3,
+  "enterprise_id": "SIM-XQ",
+  "mode": "fictional",
+  "status": "draft",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "经营任务",
+      "category": "user_context",
+      "locator": "输入/01_任用问题.md §经营任务",
+      "kind": "fictional"
+    },
+    {
+      "id": "S2",
+      "title": "服务记录",
+      "category": "business_record",
+      "locator": "输入/01_任用问题.md §三人的服务记录 S2",
+      "kind": "fictional"
+    },
+    {
+      "id": "S3",
+      "title": "本人说明",
+      "category": "self_report",
+      "locator": "输入/01_任用问题.md §本人说明 S3",
+      "kind": "fictional"
+    },
+    {
+      "id": "S4",
+      "title": "第10天会议纪要",
+      "category": "calibration",
+      "kind": "fictional",
+      "locator": "输入/03_第14天反馈.md §S4"
+    },
+    {
+      "id": "S5",
+      "title": "第14天任务反馈",
+      "category": "business_record",
+      "kind": "fictional",
+      "locator": "输入/03_第14天反馈.md §S5"
+    }
+  ],
+  "standards": [
+    {
+      "id": "JOB1",
+      "version": 1,
+      "state": "draft",
+      "role": "区域服务负责人",
+      "strategy": "合并两个服务区域，对续约和合同毛利负责",
+      "capability": "经营取舍、客户经营、跨站调配、交接",
+      "behavior": "能解释折扣与工时的取舍，并协调原站替补",
+      "experience": "独立负责过合同结果和团队排班",
+      "source_ids": [
+        "S1"
+      ],
+      "report_dimensions": [
+        "经营取舍",
+        "客户经营",
+        "跨站调配",
+        "团队交接"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "A",
+      "current_role": "南区站长",
+      "target_standard_id": "JOB1",
+      "willingness": "愿接区域岗，原站副站长尚未接过排班。",
+      "display_name": "林岚"
+    },
+    {
+      "id": "B",
+      "current_role": "总部流程经理",
+      "target_standard_id": "JOB1",
+      "willingness": "同意先做本地续约试点，部门可释放每周两天。",
+      "display_name": "许宁"
+    },
+    {
+      "id": "C",
+      "current_role": "北区站长",
+      "target_standard_id": "JOB1",
+      "willingness": "愿继续带组长，明确不接受本轮跨区任职。",
+      "display_name": "陈川"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "AS2",
+      "person_id": "A",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "source_id": "S2",
+      "locator": "输入/01_任用问题.md §S2，甲段",
+      "kind": "fact",
+      "level": "一级",
+      "observation": "两季度签署排班和折扣决策，合同毛利达内部目标；跨站借人曾由总监协调。",
+      "period": "T0前"
+    },
+    {
+      "id": "AS3",
+      "person_id": "A",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "source_id": "S3",
+      "locator": "输入/01_任用问题.md §S3，甲段",
+      "kind": "fact",
+      "level": "二级",
+      "observation": "愿接区域岗，原站副站长尚未接过排班。",
+      "period": "T0前"
+    },
+    {
+      "id": "BS2",
+      "person_id": "B",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "source_id": "S2",
+      "locator": "输入/01_任用问题.md §S2，乙段",
+      "kind": "fact",
+      "level": "一级",
+      "observation": "设计的工单规则被两站采用，负责协调上线；运营签验收。现岗不负责合同定价和毛利。",
+      "period": "T0前"
+    },
+    {
+      "id": "BS3",
+      "person_id": "B",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "source_id": "S3",
+      "locator": "输入/01_任用问题.md §S3，乙段",
+      "kind": "fact",
+      "level": "二级",
+      "observation": "同意先做本地续约试点，部门可释放每周两天。",
+      "period": "T0前"
+    },
+    {
+      "id": "CS2",
+      "person_id": "C",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "source_id": "S2",
+      "locator": "输入/01_任用问题.md §S2，丙段",
+      "kind": "fact",
+      "level": "一级",
+      "observation": "培养两名值班组长，独自处理一次客户停机投诉并恢复服务；未提供整区毛利和跨站排班记录。",
+      "period": "T0前"
+    },
+    {
+      "id": "CS3",
+      "person_id": "C",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "source_id": "S3",
+      "locator": "输入/01_任用问题.md §S3，丙段",
+      "kind": "fact",
+      "level": "二级",
+      "observation": "愿继续带组长，明确不接受本轮跨区任职。",
+      "period": "T0前"
+    },
+    {
+      "id": "BOP",
+      "person_id": "B",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "source_id": "S2",
+      "locator": "输入/01_任用问题.md §S2，乙段末句",
+      "kind": "fact",
+      "level": "三级",
+      "observation": "主管推荐立即接任；仅记录意见",
+      "period": "T0前"
+    },
+    {
+      "id": "B4",
+      "person_id": "B",
+      "source_id": "S4",
+      "kind": "fact",
+      "level": "一级",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "locator": "输入/03_第14天反馈.md §S4",
+      "observation": "总监同意许宁准备方案和沟通，折扣权限另议。",
+      "period": "第10–14天"
+    },
+    {
+      "id": "B5",
+      "person_id": "B",
+      "source_id": "S5",
+      "kind": "fact",
+      "level": "一级",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "locator": "输入/03_第14天反馈.md §S5",
+      "observation": "许宁独立写出两种工时配置及毛利取舍；折扣由经理决定。客户尚未接受方案，未出实际毛利。",
+      "period": "第10–14天"
+    },
+    {
+      "id": "A4",
+      "person_id": "A",
+      "standard_ids": [
+        "JOB1"
+      ],
+      "source_id": "S4",
+      "kind": "fact",
+      "level": "一级",
+      "locator": "输入/03_第14天反馈.md §S4",
+      "period": "第10天",
+      "observation": "会上确认南区交接尚未验收，区域岗位尚未任命。"
+    }
+  ],
+  "judgments": [
+    {
+      "id": "JA",
+      "person_id": "A",
+      "position_id": "R",
+      "standard_id": "JOB1",
+      "standard_version": 1,
+      "evidence_ids": [
+        "AS2",
+        "AS3",
+        "A4"
+      ],
+      "readiness": "未确认",
+      "readiness_code": "unknown",
+      "readiness_days": null,
+      "confidence": "中",
+      "reason": "优先约谈接任条件；跨站资源取舍和南区交接尚待验证",
+      "counterevidence": "两季度签署排班和折扣决策，合同毛利达内部目标；跨站借人曾由总监协调。",
+      "missing": "跨站资源取舍和南区交接尚待验证",
+      "human_confirmed": false,
+      "assessment_state": "active",
+      "willingness_status": "conditional",
+      "availability_status": "conditional"
+    },
+    {
+      "id": "JB",
+      "person_id": "B",
+      "position_id": "R",
+      "standard_id": "JOB1",
+      "standard_version": 1,
+      "evidence_ids": [
+        "BS2",
+        "BS3",
+        "BOP"
+      ],
+      "readiness": "未确认",
+      "readiness_code": "unknown",
+      "readiness_days": null,
+      "confidence": "中",
+      "reason": "先给有实际权限的续约试点；缺少直接承担合同取舍和经营结果的经历",
+      "counterevidence": "设计的工单规则被两站采用，负责协调上线；运营签验收。现岗不负责合同定价和毛利。",
+      "missing": "缺少直接承担合同取舍和经营结果的经历",
+      "human_confirmed": false,
+      "assessment_state": "superseded",
+      "willingness_status": "conditional",
+      "availability_status": "conditional"
+    },
+    {
+      "id": "JC",
+      "person_id": "C",
+      "position_id": "R",
+      "standard_id": "JOB1",
+      "standard_version": 1,
+      "evidence_ids": [
+        "CS2",
+        "CS3"
+      ],
+      "readiness": "未确认",
+      "readiness_code": "unknown",
+      "readiness_days": null,
+      "confidence": "中",
+      "reason": "本轮留在北区；整区毛利及跨站排班尚无材料",
+      "counterevidence": "培养两名值班组长，独自处理一次客户停机投诉并恢复服务；未提供整区毛利和跨站排班记录。",
+      "missing": "整区毛利及跨站排班尚无材料",
+      "human_confirmed": false,
+      "assessment_state": "active",
+      "willingness_status": "declined",
+      "availability_status": "unknown"
+    },
+    {
+      "id": "JB2",
+      "person_id": "B",
+      "position_id": "R",
+      "standard_id": "JOB1",
+      "standard_version": 1,
+      "evidence_ids": [
+        "BS2",
+        "BS3",
+        "BOP",
+        "B4",
+        "B5"
+      ],
+      "readiness": "未确认",
+      "readiness_code": "unknown",
+      "readiness_days": null,
+      "confidence": "中",
+      "reason": "可以独立解释成本取舍；实际折扣仍由经理决定，区域经营准备度未确认",
+      "counterevidence": "独立初稿支持分析能力，不能归为独立价格决定。",
+      "missing": "边界内亲自决策的记录、客户回应与实际结算",
+      "human_confirmed": false,
+      "assessment_state": "active",
+      "willingness_status": "conditional",
+      "availability_status": "conditional"
+    }
+  ],
+  "plans": [
+    {
+      "id": "P1",
+      "version": 1,
+      "previous_id": null,
+      "person_id": "B",
+      "standard_id": "JOB1",
+      "evidence_ids": [
+        "BS2",
+        "BS3"
+      ],
+      "state": "draft",
+      "goal": "验证能否独立权衡续约条件与项目毛利",
+      "gap": "已做过协调，尚无独立经营经历",
+      "task": "选择一个本地续约合同，先独立写两种报价和投入工时，说明推荐方案",
+      "deliverable": "本人初稿、授权记录、客户反馈和实际费用",
+      "criteria": "第7天能解释两种方案毛利差异；第21天说明哪项取舍由本人决定及客户反应",
+      "support": "合同经理提供历史成本，先封存本人初稿再点评",
+      "authority": "启动前由运营总监和合同经理明确折扣边界；越界须升级",
+      "owner": "许宁执行，合同经理观察，总监确认资源，HR留档",
+      "due": "获批启动后第7、21天；未获批不计时",
+      "next_action": "先确认权限；符合标准再试第二份合同，否则缩小任务或调整条件"
+    },
+    {
+      "id": "P2",
+      "version": 2,
+      "previous_id": "P1",
+      "person_id": "B",
+      "standard_id": "JOB1",
+      "evidence_ids": [
+        "BS2",
+        "BS3",
+        "B4",
+        "B5"
+      ],
+      "state": "draft",
+      "goal": "验证能否独立权衡续约条件与项目毛利",
+      "gap": "许宁已能解释工时方案的毛利差别，尚未拿到独立折扣权和合同结果。",
+      "task": "保留续约经营目标。先写清允许许宁自主调整哪些工时和折扣；若现合同不能授权，换一个可设边界的小合同",
+      "deliverable": "授权单、本人选择记录、客户回复及最终毛利，区分经理审批事项",
+      "criteria": "复评逐项核对谁作决定、为什么、客户反应；财务未结算时不判毛利结果",
+      "support": "经理提供底价边界、只处理越界事项；HR把经理决定过的部分单列",
+      "authority": "第17天交授权清单；当前仅批准准备与沟通。新增经营权限待总监及合同经理确认",
+      "owner": "许宁执行，合同经理观察，总监确认资源，HR留档",
+      "due": "第17天审授权。授权生效后第7天看她亲自作的决定，第21天查客户回复和已有结算。",
+      "next_action": "请总监和合同经理划定她能拍板的范围。这份合同给不了权限，就换一份小合同。拿到权限后再计时。"
+    },
+    {
+      "version": 1,
+      "previous_id": null,
+      "standard_id": "JOB1",
+      "state": "draft",
+      "id": "PA",
+      "person_id": "A",
+      "evidence_ids": [
+        "AS2",
+        "AS3"
+      ],
+      "goal": "看清两站争人时如何取舍，并让南区有人接班。",
+      "gap": "跨站借人曾由总监协调，副站长尚未接管排班。",
+      "task": "林岚拟一次跨站排班方案，由南区副站长独立试排一班。",
+      "deliverable": "两站排班方案、副站长试排班及需要站长介入的事项。",
+      "criteria": "复核取舍理由、对另一站的影响，以及副站长是否独立完成排班。",
+      "support": "两站提供人员和工单需求，HR记录参与人的实际分工。",
+      "authority": "总监先确认演练范围，跨站正式调人和调岗仍需批准。",
+      "owner": "林岚提出方案，南区副站长试排，运营总监验收。",
+      "due": "原拟第10天查看。若未验收，由总监约定补验日期。",
+      "next_action": "先约补验；两项均通过后再讨论任用。若交接仍需本人兜底，先确定原岗替补。"
+    },
+    {
+      "version": 1,
+      "previous_id": null,
+      "standard_id": "JOB1",
+      "state": "draft",
+      "id": "PC",
+      "person_id": "C",
+      "evidence_ids": [
+        "CS2",
+        "CS3"
+      ],
+      "goal": "让北区的一名组长独立带完一个班次。",
+      "gap": "已有培养两名组长的经历，缺少独立带班过程记录。",
+      "task": "陈川选一名组长带班，班前说清上报条件，班后一起复盘。",
+      "deliverable": "班次安排、异常处理记录、组长对独立带班的反馈。",
+      "criteria": "核对组长独立完成了什么、在哪一步找站长、下次可以自己接哪件事。",
+      "support": "北区主管同意后安排班次，HR收集双方反馈。",
+      "authority": "限北区现岗培养，临时调人和跨区安排须另行确认。",
+      "owner": "陈川带教，组长执行，北区主管复核。",
+      "due": "建议双方同意后两周内复看一次。",
+      "next_action": "若组长能独立带班，再扩大其班内职责；下轮盘点时与陈川重谈发展意愿。"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "V0",
+      "plan_id": "P1",
+      "next_plan_id": null,
+      "evidence_ids": [],
+      "diagnosis": "尚无执行反馈",
+      "decision": "pending",
+      "reason": "等到本人初稿和权限说明",
+      "status": "pending_evidence"
+    },
+    {
+      "id": "V1",
+      "plan_id": "P1",
+      "next_plan_id": "P2",
+      "status": "observed",
+      "decision": "adjust",
+      "evidence_ids": [
+        "B4",
+        "B5"
+      ],
+      "reason": "折扣一直由经理决定，这次试点还看不出许宁自己会怎么定价。",
+      "diagnosis": "许宁已经能算清两种方案的毛利差别"
+    },
+    {
+      "id": "VPA",
+      "plan_id": "PA",
+      "next_plan_id": null,
+      "evidence_ids": [
+        "A4"
+      ],
+      "diagnosis": "尚无该项执行结果",
+      "decision": "pending",
+      "reason": "待本人和主管确认安排，再收取工作记录。",
+      "status": "pending_evidence"
+    },
+    {
+      "id": "VPC",
+      "plan_id": "PC",
+      "next_plan_id": null,
+      "evidence_ids": [],
+      "diagnosis": "尚无该项执行结果",
+      "decision": "pending",
+      "reason": "待本人和主管确认安排，再收取工作记录。",
+      "status": "pending_evidence"
+    }
+  ],
+  "business_case": {
+    "id": "XQ",
+    "question": "60天内区域服务负责人如何安排？",
+    "business_owner": "运营总监",
+    "decision_due_day": 10,
+    "horizon_days": 60,
+    "source_ids": [
+      "S1"
+    ]
+  },
+  "positions": [
+    {
+      "id": "R",
+      "standard_id": "JOB1",
+      "need_by_day": 60,
+      "coverage_status": "unknown",
+      "interim_state": "not_arranged",
+      "interim_owner": "运营总监需指定；尚无承诺",
+      "origin_risk": "南区副手未接管排班",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "ACT1",
+      "person_id": "A",
+      "action_type": "evidence",
+      "owner": "南区副站长",
+      "acceptance_criteria": "交一份试排班和一次跨站取舍记录",
+      "due_day": 10,
+      "position_id": "R",
+      "accountable": "运营总监",
+      "state": "proposed",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "ACT2",
+      "person_id": "B",
+      "action_type": "development",
+      "owner": "乙",
+      "acceptance_criteria": "先确认实际经营权限，再提交独立方案",
+      "due_day": 21,
+      "position_id": "R",
+      "accountable": "运营总监",
+      "state": "proposed",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "plan_id": "P1"
+    },
+    {
+      "id": "ACT3",
+      "person_id": null,
+      "action_type": "interim_cover",
+      "owner": "运营总监",
+      "acceptance_criteria": "若甲未通过交接检查，会议须确定临时负责人、职责和期限",
+      "due_day": 10,
+      "position_id": "R",
+      "accountable": "运营总监",
+      "state": "proposed",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "ACT4",
+      "person_id": "B",
+      "position_id": "R",
+      "action_type": "development",
+      "state": "approved",
+      "owner": "乙",
+      "accountable": "运营总监",
+      "due_day": 17,
+      "source_ids": [
+        "S4",
+        "S5"
+      ],
+      "approval_source_id": "S4",
+      "acceptance_criteria": "已获准准备并沟通，提交权限清单及备选试点；经营授权另议"
+    },
+    {
+      "id": "ACT5",
+      "person_id": "B",
+      "position_id": "R",
+      "action_type": "development",
+      "state": "proposed",
+      "owner": "合同经理",
+      "accountable": "运营总监",
+      "due_day": 17,
+      "source_ids": [
+        "S4",
+        "S5"
+      ],
+      "plan_id": "P2",
+      "acceptance_criteria": "签署可自主决定事项，无法授权时提出替代合同"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "已正式落实的岗位覆盖",
+      "metric_type": "ratio",
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "scope": "此次唯一目标岗位",
+      "period": "第14天",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "name": "培养带来的毛利改善",
+      "value": null,
+      "limitation": "无试点合同基线、结算结果和归属记录",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S5"
+      ]
+    }
+  ],
+  "artifacts": [
+    "01_config.md",
+    "02_standards.md",
+    "03_cards.md",
+    "04_calibration.md",
+    "05_succession.md",
+    "06_idp.md",
+    "07_reviews.md",
+    "08_changes.md",
+    "09_dashboard.md",
+    "10_index.md",
+    "03b_portrait.md",
+    "11_compare.md"
+  ],
+  "report_as_of": "第14天",
+  "assessments": {
+    "A": {
+      "judgment_id": "JA",
+      "plan_id": "PA",
+      "summary": "林岚连续两个季度决定南区排班和折扣，合同毛利都达到内部目标。站内经营有实绩，跨站借人仍有一次要靠总监协调。",
+      "recommendation": "优先与林岚谈接任。先看她怎么分配两站人手，再确认南区副站长能独立排班。两项都通过后，由运营总监决定是否任用。",
+      "potential": "她已能把排班与合同收益放在一起考虑。下一步可以观察她在两个站目标冲突时如何取舍。",
+      "risk": "现在调走，南区的排班可能无人接手。她在两站争用人手时能独立定下方案的经历也有限。",
+      "mitigation": "先让副站长独立排一班，同时请林岚处理一次两站人手冲突。总监看两份记录后再决定调动时间。",
+      "dimensions": [
+        {
+          "name": "经营取舍",
+          "assessment": "亲自决定两季度的折扣和排班，两季合同毛利达标。已有单站经营结果。",
+          "check": "抽取一份合同，听她解释当时为何选择这个折扣和工时。",
+          "evidence_ids": [
+            "AS2"
+          ]
+        },
+        {
+          "name": "客户经营",
+          "assessment": "现有合同记录能说明她参与定价，客户是否因她的谈判续约，材料没有交代。",
+          "check": "找一份由她谈续约的记录，核对客户反馈和她作的决定。",
+          "evidence_ids": [
+            "AS2"
+          ]
+        },
+        {
+          "name": "跨站调配",
+          "assessment": "有一次跨站借人由总监协调。两站同时缺人时，她能否独立排出优先级，仍要再看。",
+          "check": "给出两站同日缺人的排班题，请她说明先保哪一站及原因。",
+          "evidence_ids": [
+            "AS2"
+          ]
+        },
+        {
+          "name": "团队交接",
+          "assessment": "她愿接区域岗，前提是完成交接。副站长尚未实际接管排班。",
+          "check": "由副站长独立排一班，记录哪些问题还需林岚回来处理。",
+          "evidence_ids": [
+            "AS3"
+          ]
+        }
+      ]
+    },
+    "B": {
+      "judgment_id": "JB2",
+      "plan_id": "P2",
+      "summary": "许宁设计的工单规则已在两站使用。这次她又独立写出两种工时方案，能讲清毛利差别。客户尚未接受报价，折扣由合同经理决定。",
+      "recommendation": "继续本地续约试点，暂缓升任。第17天由总监和合同经理明确她能决定哪些工时与折扣；现合同给不了权限，就换一份小合同。",
+      "potential": "她已从协调上线走到自己比较工时方案。可以给她一段有明确权限的合同任务，观察她能否在客户要求和利润之间作取舍。",
+      "risk": "直接让她负责区域盈亏，会把能解释方案和有权签价混为一谈。客户回应和最终毛利也还未知。",
+      "mitigation": "把可自主决定的工时、折扣与须升级的事项分别写下，由合同经理保留越界审批。",
+      "dimensions": [
+        {
+          "name": "经营取舍",
+          "assessment": "独立提出两种工时配置并解释毛利差异。折扣仍由经理定，最终合同毛利还没出。",
+          "check": "获准后保留一次本人作的取舍，再和客户回复及结算核对。",
+          "evidence_ids": [
+            "B5"
+          ]
+        },
+        {
+          "name": "客户经营",
+          "assessment": "获准与客户沟通，客户已收到方案，尚未接受。",
+          "check": "把她亲自谈的条件、客户的回应、最终由谁签字分别记录。",
+          "evidence_ids": [
+            "B4",
+            "B5"
+          ]
+        },
+        {
+          "name": "跨站调配",
+          "assessment": "她设计的工单规则在两站使用，由她协调上线。该项目没有给她两个站的人手调配权。",
+          "check": "观察两站发生资源冲突时，她提出什么方案，谁作最后决定。",
+          "evidence_ids": [
+            "BS2"
+          ]
+        },
+        {
+          "name": "团队交接",
+          "assessment": "流程上线由运营验收。资料没有说明她培养过哪位接班人，或由谁接过她的职责。",
+          "check": "请她补一个分工或带教实例，听接手人说明后来能自己做哪些事。",
+          "evidence_ids": [
+            "BS2"
+          ]
+        }
+      ]
+    },
+    "C": {
+      "judgment_id": "JC",
+      "plan_id": "PC",
+      "summary": "陈川培养了两名值班组长，也独自处理过一次重点客户停机投诉。北区带班和现场恢复是他已有的成绩，他明确想在本地继续带人。",
+      "recommendation": "本轮留在北区，和他商量由一名组长独立带班的安排。跨区岗位从其他人选中继续讨论。",
+      "potential": "可以沿着站点带队和培养组长继续发展。更大经营范围上的表现，要等他本人感兴趣且有相应任务时再看。",
+      "risk": "直接安排跨区会违背本人的明确意愿，也缺少他负责整区毛利和跨站排班的记录。",
+      "mitigation": "本轮培养任务放在北区，下一轮再由本人说明想走的方向。",
+      "dimensions": [
+        {
+          "name": "经营取舍",
+          "assessment": "没有他对整区毛利负责的材料，暂时只能评价他做过的站内工作。",
+          "check": "若以后考虑经营岗，再请他讲一个本人作过投入与收益取舍的实例。",
+          "evidence_ids": [
+            "CS2"
+          ]
+        },
+        {
+          "name": "客户经营",
+          "assessment": "独自处理一次重点客户停机投诉并恢复服务。可以看到现场处置，尚缺带领客户完成续约的经历。",
+          "check": "复看投诉处理过程，再问客户后续由谁维护、续约由谁谈。",
+          "evidence_ids": [
+            "CS2"
+          ]
+        },
+        {
+          "name": "跨站调配",
+          "assessment": "材料中没有跨站排班记录。现有带班经历主要发生在北区站内。",
+          "check": "若本人愿意拓展职责，先观察一次本地跨组借人的安排。",
+          "evidence_ids": [
+            "CS2",
+            "CS3"
+          ]
+        },
+        {
+          "name": "团队交接",
+          "assessment": "已培养两名值班组长。两人能否在没有站长介入时扛完一个班次，还可以继续观察。",
+          "check": "选一班交给组长独立安排，班后由双方复盘哪些情况需要上报。",
+          "evidence_ids": [
+            "CS2"
+          ]
+        }
+      ]
+    }
+  }
+}
