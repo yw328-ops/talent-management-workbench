@@ -33,7 +33,7 @@ def check(root, files, restricted=()):
             continue
         text = full.read_text(encoding='utf-8')
         # Pattern fragments prevent the scanner's own implementation matching itself.
-        if re.search(r'[A-Za-z]' + r':[/\\]|/(?:Users|home)/[^\s/]+', text):
+        if re.search(r'[A-Za-z]' + r':[/\\]|/(?:Users|home)/[^\s/]+', re.sub(r'https?://', 'web/', text)):
             errors.append('Potential private path: ' + name)
         if re.search(r'\[\[' + r'(?:Wiki|Projects)/', text):
             errors.append('Private knowledge reference: ' + name)

@@ -21,7 +21,7 @@
 
 ## 业务问题驱动的运行记录
 
-新运行使用schema_version=2；上述字段保留，另加下列信息。字段由代理生成，使用者无需填JSON。版本1用于兼容已有案例，不视为已具备这些约束。
+业务基础字段从 schema_version=2 起使用。完整人才盘点用版本3，另见[个人报告约定](personal-reports.md)；上述字段保留，另加下列信息。字段由代理生成，使用者无需填JSON。版本1用于兼容已有案例，不视为已具备这些约束。
 
 - business_case: {id,question,business_owner,decision_due_day,horizon_days,source_ids}。所有day相对模拟或实际T0，日期基准在报告写清；不得将模拟时间当作实际发生日期。
 - positions: [{id,standard_id,need_by_day,coverage_status,interim_owner,interim_state,origin_risk,source_ids}]。coverage_status为unknown、proposed、confirmed；interim_state为not_arranged、proposed、approved。origin_risk说明调出候选人的原岗位风险。确认覆盖必须有当前有效、可立即接任的已确认人选，或有到位期限前获批的临时覆盖行动。

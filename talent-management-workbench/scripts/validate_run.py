@@ -16,7 +16,7 @@ def validate(d, directory=None):
             errors.append(msg)
     if not isinstance(d, dict):
         return ['run must be an object']
-    require(d.get('schema_version') in [1, 2], 'schema_version must be 1 or 2')
+    require(d.get('schema_version') in [1, 2, 3], 'schema_version must be 1, 2 or 3')
     require(bool(d.get('enterprise_id')), 'enterprise_id required')
     require(d.get('mode') in ['fictional', 'private'], 'invalid mode')
     require(d.get('status') in ['draft', 'pending_evidence', 'reviewed'], 'invalid status')
@@ -116,13 +116,16 @@ def validate(d, directory=None):
                 if r['decision'] == 'adjust':
                     require(bool(changed), 'adjust requires substantive plan change')
                 require(set(evidence).issubset(set(new.get('evidence_ids', []))), 'review evidence must reach revised plan')
-    if d.get('schema_version') == 2:
+    if d.get('schema_version') in (2, 3):
         from validate_business import validate_business
         errors.extend(validate_business(d, tables))
+    if d.get('schema_version') == 3 and not errors:
+        from assessment_reports import validate_reports
+        errors.extend(validate_reports(d, tables))
     if directory is not None:
         base = Path(directory).resolve()
         manifest = d.get('artifacts', [])
-        expected = ARTIFACTS + BUSINESS_ARTIFACTS if any(
+        expected = ARTIFACTS + BUSINESS_ARTIFACTS if d.get('schema_version') == 3 or any(
             name in manifest or (base / name).exists() for name in BUSINESS_ARTIFACTS
         ) else ARTIFACTS
         require(len(manifest) == len(expected) and set(manifest) == set(expected),

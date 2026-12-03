@@ -2,6 +2,18 @@
 
 基于作者已有方法与模板整理的可迁移版本，覆盖企业配置、行业适配、战略标准、证据人才卡、盘点校准、继任流动、业务任务型IDP、任务复盘、计划调整、运营及结果导出。使用者通过支持Skill的AI代理运行，不需要网页或自建后端。
 
+## 盘点结束时能拿到什么
+
+HR 和业务负责人收到一张 Excel 同岗位人选对比表，以及每人一份可编辑的个人评估 PowerPoint。同一项任职要求并排比较，个人报告展开本人经历、逐项能力、任用建议和风险、培养任务及最近一次反馈。有原评分就附量表，材料不足就写清下一次要看什么。授权和任用由负责人确认。
+
+用随仓库的三个虚构人选复现本次导出，在仓库根目录运行：
+
+```sh
+python talent-management-workbench/scripts/export_run.py talent-management-workbench/examples/service-region/outputs service-region.zip
+```
+
+打开压缩包中的 `comparison.xlsx` 和 `reports/`。后续将命令中的示例目录换成自己已完成的盘点目录即可。完整字段和历史数据用法见[个人报告说明](talent-management-workbench/references/personal-reports.md)。
+
 ## 使用
 
 将 `talent-management-workbench` 文件夹安装到AI工具支持的Skill目录。不同工具的安装及模型权限以其实际环境为准；运行脚本需要Python 3.9及以上版本的标准库，不安装额外依赖。也可让代理读取该文件夹的SKILL.md并按其执行。仅复制入口文件会缺少方法和模板。
@@ -18,7 +30,7 @@
 
 本候选版增加了业务期限、候选人意愿与可到岗条件、原岗位交接风险和行动责任记录。短期岗位覆盖与长期培养分别判断。表达规范要求先说清楚眼前的问题和下一步，再提供查证细节。它提供聊天与文档中的引导，不自带网页或在线服务。
 
-新业务运行使用运行记录版本2，仍兼容已有版本1案例。版本2增加岗位覆盖、行动批准与指标口径检查。脚本通过不等于判断正确，也不证明业务效果。
+新的人才盘点使用运行记录版本3，旧版本1和2仍按原格式导出。版本2增加岗位覆盖、行动批准与指标口径检查。脚本通过不等于判断正确，也不证明业务效果。
 
 也可分两轮使用[海外扩张模拟输入](talent-management-workbench/examples/overseas/input.md)和[模拟反馈](talent-management-workbench/examples/overseas/feedback.md)，检查短期岗位空缺、跨基地经历、流动意愿和原岗位交接。案例完全虚构。
 
