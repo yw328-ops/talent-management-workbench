@@ -1,7 +1,7 @@
 """Write editable Office documents using the Python standard library and a blank theme."""
 import io
 import json
-from math import ceil
+from dataclasses import dataclass
 from pathlib import Path
 import unicodedata
 from xml.sax.saxutils import escape, quoteattr
@@ -36,7 +36,7 @@ def package(parts, types, main):
     stream = io.BytesIO()
     with ZipFile(stream, 'w', ZIP_DEFLATED) as archive:
         for path, content in parts.items():
-            archive.writestr(path, XML + content)
+            archive.writestr(path, content if isinstance(content, bytes) else XML + content)
     return stream.getvalue()
 
 
@@ -74,50 +74,7 @@ def shape(index, x, y, w, h, lines, size, color, bold=False, fill=None):
             '<a:lstStyle/>' + ''.join(text) + '</p:txBody></p:sp>')
 
 
-def pages_for(rows):
-    group, used = [], 0
-    for label, value in rows:
-        values = wrap(value, 80)
-        labels = wrap(label, 18)
-        while values or labels:
-            ls, labels = labels[:11], labels[11:]
-            vs, values = values[:11], values[11:]
-            height = max(59, 27 * max(len(ls), len(vs)) + 18)
-            if group and used + height > 434:
-                yield group
-                group, used = [], 0
-            group.append((ls, vs, height))
-            used += height
-    if group:
-        yield group
-
-
-def slide_xml(title, subtitle, group, identity, context, number, total):
-    parts = []
-    def box(*args, **kwargs):
-        parts.append(shape(len(parts) + 2, *args, **kwargs))
-    box(0, 0, 1280, 8, [''], 1, '125D5A', fill='125D5A')
-    box(64, 32, 1160, 29, [context], 13, '23726B', True)
-    box(61, 73, 1160, 65, [title], 34, '163A3B', True)
-    sub = wrap(subtitle, 100)
-    box(64, 150, 1160, 68, sub, 16, '4A6668')
-    y = 213
-    for label, value, height in group:
-        box(64, y, 1152, 1, [''], 1, 'D1DEDA', fill='D1DEDA')
-        box(65, y + 11, 232, height - 13, label, 15, '176A64', True)
-        box(305, y + 10, 903, height - 11, value, 16, '203A3B')
-        y += height
-    box(64, 665, 1152, 1, [''], 1, 'B6C9C5', fill='B6C9C5')
-    box(64, 675, 1000, 28, [identity + '　｜　AI 人才管理工作台'], 12, '456865')
-    box(1129, 675, 90, 28, [f'{number:02d} / {total:02d}'], 12, '456865', True)
-    return (f'<p:sld xmlns:p="{P}" xmlns:a="{A}" showMasterSp="0"><p:cSld>'
-            '<p:bg><p:bgPr><a:solidFill><a:srgbClr val="F8FAF7"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'
-            '<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/>'
-            '</p:nvGrpSpPr><p:grpSpPr/>' + ''.join(parts) + '</p:spTree></p:cSld>'
-            '<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>')
-
-
-def presentation(sections, identity, context):
+def presentation(slides, charts):
     template = json.loads((Path(__file__).resolve().parents[1] / 'assets/templates/report-template.json')
                           .read_text(encoding='utf-8'))
     parts = {'ppt/theme/theme1.xml': template['theme'], 'ppt/slideMasters/slideMaster1.xml': template['master'],
@@ -131,19 +88,29 @@ def presentation(sections, identity, context):
     parts['ppt/slideLayouts/_rels/slideLayout1.xml.rels'] = relationships([
         ('rIdMaster', 'slideMaster', '../slideMasters/slideMaster1.xml')])
     links = [('rIdMaster', 'slideMaster', 'slideMasters/slideMaster1.xml')]
-    slides = [(title if i == 0 else title + '（续）', sub, rows) for title, sub, all_rows in sections
-              for i, rows in enumerate(pages_for(all_rows))]
     ids = []
-    for n, (title, subtitle, rows) in enumerate(slides, 1):
+    for n, slide in enumerate(slides, 1):
         path = f'ppt/slides/slide{n}.xml'
-        parts[path] = slide_xml(title, subtitle, rows, identity, context, n, len(slides))
-        parts[f'ppt/slides/_rels/slide{n}.xml.rels'] = relationships([('rIdLayout', 'slideLayout', '../slideLayouts/slideLayout1.xml')])
+        parts[path] = slide
+        rels = [('rIdLayout', 'slideLayout', '../slideLayouts/slideLayout1.xml')]
+        if n in charts:
+            chart, book = charts[n]
+            rels.append(('rIdChart', 'chart', f'../charts/chart{n}.xml'))
+            chart_path = f'ppt/charts/chart{n}.xml'
+            book_path = f'ppt/embeddings/scores{n}.xlsx'
+            parts[chart_path] = chart
+            parts[book_path] = book
+            parts[f'ppt/charts/_rels/chart{n}.xml.rels'] = relationships([
+                ('rIdBook', 'package', f'../embeddings/scores{n}.xlsx')])
+            types[chart_path] = 'application/vnd.openxmlformats-officedocument.drawingml.chart+xml'
+            types[book_path] = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        parts[f'ppt/slides/_rels/slide{n}.xml.rels'] = relationships(rels)
         types[path] = PPT + 'slide+xml'
         ids.append(f'<p:sldId id="{255+n}" r:id="rId{n}"/>')
         links.append((f'rId{n}', 'slide', f'slides/slide{n}.xml'))
     parts['ppt/presentation.xml'] = (f'<p:presentation xmlns:p="{P}" xmlns:r="{OFFICE}"><p:sldMasterIdLst>'
         '<p:sldMasterId id="2147483648" r:id="rIdMaster"/></p:sldMasterIdLst><p:sldIdLst>' + ''.join(ids) +
-        '</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>')
+        '</p:sldIdLst><p:sldSz cx="6858000" cy="9906000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>')
     parts['ppt/_rels/presentation.xml.rels'] = relationships(links)
     return package(parts, types, 'ppt/presentation.xml')
 
@@ -156,7 +123,13 @@ def col(n):
     return result
 
 
-def workbook(sheets):
+@dataclass(frozen=True)
+class Formula:
+    expression: str
+    value: float
+
+
+def workbook(sheets, sheet_names=None):
     parts, types, links, names = {}, {}, [], []
     styles = ('<fonts count="4">' + ''.join('<font>' + ('<b/>' if bold else '') +
               f'<sz val="{size}"/><color rgb="FF{color}"/><name val="Microsoft YaHei"/></font>'
@@ -181,8 +154,14 @@ def workbook(sheets):
             cells = []
             for cn, item in enumerate(items, 1):
                 style = 1 if rn == 1 else 2 if rn == 2 else 3 if rn == 3 else 2 if cn == 1 else 4 if rn % 2 else 0
-                cells.append(f'<c r="{col(cn)}{rn}" s="{style}" t="inlineStr"><is><t xml:space="preserve">{xmltext(item)}</t></is></c>')
-            height = 39 if rn == 1 else 31 if rn <= 3 else max(33, 20 * max(len(wrap(t, 43)) for t in items))
+                addr = f'{col(cn)}{rn}'
+                if isinstance(item, Formula):
+                    cells.append(f'<c r="{addr}" s="{style}"><f>{xmltext(item.expression)}</f><v>{item.value}</v></c>')
+                elif isinstance(item, (float, int)):
+                    cells.append(f'<c r="{addr}" s="{style}"><v>{item}</v></c>')
+                else:
+                    cells.append(f'<c r="{addr}" s="{style}" t="inlineStr"><is><t xml:space="preserve">{xmltext(item)}</t></is></c>')
+            height = 39 if rn == 1 else 31 if rn <= 3 else max(33, 20 * max(len(wrap(str(t.value if isinstance(t, Formula) else t), 43)) for t in items))
             rows.append(f'<row r="{rn}" ht="{min(409,height)}" customHeight="1">' + ''.join(cells) + '</row>')
         end = col(len(people)+1)
         number = len(people)+1
@@ -194,7 +173,8 @@ def workbook(sheets):
             f'<mergeCell ref="A2:{end}2"/></mergeCells></worksheet>')
         types[path] = XLS + 'worksheet+xml'
         links.append((f'rId{idx}', 'worksheet', f'worksheets/sheet{idx}.xml'))
-        names.append(f'<sheet name="岗位对比 {idx}" sheetId="{idx}" r:id="rId{idx}"/>')
+        sheet_name = sheet_names[idx-1] if sheet_names else f'岗位对比 {idx}'
+        names.append(f'<sheet name={quoteattr(sheet_name)} sheetId="{idx}" r:id="rId{idx}"/>')
     parts['xl/workbook.xml'] = f'<workbook xmlns="{X}" xmlns:r="{OFFICE}"><sheets>' + ''.join(names) + '</sheets></workbook>'
     parts['xl/_rels/workbook.xml.rels'] = relationships(links)
     types['xl/workbook.xml'] = XLS + 'sheet.main+xml'
