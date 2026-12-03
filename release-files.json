@@ -79,6 +79,7 @@
     "talent-management-workbench/references/task-loop.md",
     "talent-management-workbench/references/workflow.md",
     "talent-management-workbench/scripts/assessment_reports.py",
+    "talent-management-workbench/scripts/consulting_layout.py",
     "talent-management-workbench/scripts/export_run.py",
     "talent-management-workbench/scripts/report_office.py",
     "talent-management-workbench/scripts/validate_business.py",

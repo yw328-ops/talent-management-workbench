@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'talent-management-workbench'
 sys.path.insert(0, str(ROOT / 'scripts'))
 from assessment_reports import compile_reports, report_path
 from export_run import export
-from report_office import pages_for
+from consulting_layout import table_chunks
 from validate_run import validate
 
 RUN = ROOT / 'examples/service-region/outputs'
@@ -91,7 +91,63 @@ class Reports(unittest.TestCase):
 
     def test_long_content_continues_without_cutting_text(self):
         original = '长段材料' * 1000
-        groups = list(pages_for([('说明', original)]))
+        groups = list(table_chunks([154, 462], ['项目', '内容'], [('说明', original)]))
         self.assertGreater(len(groups), 2)
-        self.assertEqual(original, ''.join(line for group in groups for _,lines,_ in group for line in lines))
-        self.assertTrue(all(sum(h for _,_,h in group) <= 434 for group in groups))
+        self.assertEqual(
+            original, ''.join(line for group in groups for cells, _ in group[1:] for line in cells[1])
+        )
+        self.assertTrue(all(sum(h for _, h in group) <= 730 for group in groups))
+
+    def test_consulting_default_and_optional_scores(self):
+        from assessment_reports import score_values
+
+        std = self.data['standards'][0]
+        dims = std['report_dimensions']
+        rule = dict(scale='5分制', min=1, max=5, aggregate='mean', source_id=std['source_ids'][0])
+        std['scoring'] = rule
+        pid = self.data['people'][0]['id']
+        profile = self.data['assessments'][pid]
+        j = next(r for r in self.data['judgments'] if r['id'] == profile['judgment_id'])
+        seed = next(r for r in self.data['evidence'] if r['id'] == j['evidence_ids'][0])
+        for i, n in enumerate(profile['dimensions']):
+            eid = 'SCORE' + str(i)
+            self.data['evidence'].append(
+                dict(seed, id=eid, measure=dict(dimension=n['name'], value='4', scale='5分制'))
+            )
+            n['evidence_ids'].append(eid)
+            j['evidence_ids'].append(eid)
+            n['rating_evidence_id'] = eid
+        self.assertFalse(validate(self.data))
+        files = dict(compile_reports(self.data))
+        for idx, p in enumerate(self.data['people'], 1):
+            with ZipFile(BytesIO(files[report_path(idx, p['display_name'])])) as z:
+                size = ET.fromstring(z.read('ppt/presentation.xml')).find('{*}sldSz')
+                self.assertLess(int(size.get('cx')), int(size.get('cy')))
+                self.assertEqual(any(n.endswith('.xlsx') for n in z.namelist()), idx == 1)
+                slides = [
+                    ET.fromstring(z.read(n))
+                    for n in z.namelist()
+                    if n.startswith('ppt/slides/slide') and n.endswith('.xml')
+                ]
+                self.assertTrue(any(s.find('.//{*}tbl') is not None for s in slides))
+                self.assertNotIn('虚构演练', ''.join(''.join(s.itertext()) for s in slides))
+        with ZipFile(BytesIO(files['comparison.xlsx'])) as z:
+            score_sheet = ET.fromstring(z.read('xl/worksheets/sheet2.xml'))
+            self.assertIn('ROUND(AVERAGE(B4:', ''.join(score_sheet.itertext()))
+        es = {e['id']: e for e in self.data['evidence']}
+        for bad in ('超出', 'NaN', '6'):
+            with patch.dict(es['SCORE0']['measure'], {'value': bad}):
+                self.assertEqual((None, None), score_values(profile['dimensions'], es, rule))
+        with patch.dict(es['SCORE0']['measure'], {'scale': '另一量表'}):
+            self.assertEqual((None, None), score_values(profile['dimensions'], es, rule))
+        self.assertEqual(
+            ([4.0] * len(dims), None), score_values(profile['dimensions'], es, dict(rule, aggregate=None))
+        )
+
+    def test_portrait_may_not_borrow_grid_or_experience(self):
+        a = self.data['assessments']['A']
+        b = self.data['assessments']['B']
+        other = b['dimensions'][0]['evidence_ids'][0]
+        for field, v in [('grid_evidence_id', other), ('experience_evidence_ids', [other])]:
+            with patch.dict(a, {field: v}):
+                self.assertTrue(validate(self.data))

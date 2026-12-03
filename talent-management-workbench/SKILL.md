@@ -51,6 +51,8 @@ description: Use when HR or business leaders need to connect a business challeng
 
 资料不足时仍产出可用草稿、缺口清单及下一步采证任务。无执行反馈的真实企业，只能完成方案与待反馈复盘安排，标为 `pending_evidence`；不得编一轮“真实反馈”来宣称闭环已验证。
 
+完整人才盘点默认使用顾问版个人评估报告。在写运行记录前读取[个人报告写法与字段](references/personal-reports.md)。先写本人承担的责任与实际表现，再说与目标岗位的距离和具体用人建议。会后把授权范围、验收时间写进培养计划，收到工作反馈后对照修订。面向管理层的对比表与逐人报告使用同一批材料。
+
 ## 导出与验收
 
 按 [运行数据约定](references/run-contract.md) 建立 `run.json`；完整人才盘点使用版本3。既有版本1和2仍按原格式读取与导出。运行 `python scripts/validate_run.py <输出目录>/run.json`。它检查引用、状态、版本与实质调整等结构约束，不证明业务判断正确。还须逐份读报告，核对原方法覆盖、来源准确、专业判断及隐私。
